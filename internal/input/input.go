@@ -2,16 +2,17 @@ package input
 
 import (
 	"fmt"
+	"lemIn/utils"
 	"os"
 )
 
 func ReadFile() []byte {
-	// TO-DO: Check error number of args
+	// TODO: Check error number of args
 	fileName := os.Args[1]
 
-	input, err := os.ReadFile(fileName)
+	input, err := os.ReadFile(utils.FilePath + fileName)
 	if err != nil {
-		// TO-DO: Error
+		// TODO: Error
 		fmt.Println("erreur")
 	}
 

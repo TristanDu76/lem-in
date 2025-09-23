@@ -10,3 +10,5 @@ var Cyan string = "\033[36m"
 var White string = "\033[37m"
 var Bold string = "\033[1m"
 var Reset string = "\033[0m"
+
+var FilePath string = "./assets/"
