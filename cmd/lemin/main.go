@@ -1,5 +1,7 @@
 package main
 
-func main() {
+import "lemIn/internal/parser"
 
+func main() {
+	parser.Parser()
 }
