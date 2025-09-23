@@ -2,9 +2,9 @@ package models
 
 type Room struct {
 	Name    string
-	x       int
-	y       int
-	isStart bool
-	isEnd   bool
+	X       int
+	Y       int
+	IsStart bool
+	IsEnd   bool
 	State   bool
 }
