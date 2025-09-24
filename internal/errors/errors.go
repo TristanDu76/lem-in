@@ -1,0 +1,78 @@
+package errors
+
+import (
+	"fmt"
+	"lemIn/models"
+	"os"
+	"strings"
+)
+
+func ErrorCheck(ants []models.Ant, rooms []models.Room, links []models.Link, startedId string, endedId string, totalAnt int) {
+	MinimalAnt(totalAnt)
+	ValidRoomFormat(rooms)
+}
+
+func MinimalAnt(totalAnt int) {
+	if totalAnt <= 0 {
+		fmt.Println("erreur nb fourmis")
+		os.Exit(1)
+	}
+}
+
+func ValidRoomFormat(rooms []models.Room) {
+
+	UniqueRoomCheck(rooms)
+}
+
+func UniqueRoomCheck(rooms []models.Room) {
+
+	// Check if rooms has unique name
+	seenName := make(map[string]bool)
+	for _, room := range rooms {
+		if seenName[room.Name] {
+			fmt.Println("doublon name trouvé")
+			os.Exit(1)
+		}
+		seenName[room.Name] = true
+	}
+
+	// Check if rooms has unique coords
+	seenCoord := make(map[[2]int]bool)
+	for _, room := range rooms {
+		coord := [2]int{room.X, room.Y}
+		if seenCoord[coord] {
+			fmt.Println("doublon coords trouvé")
+			os.Exit(1)
+		}
+		seenCoord[coord] = true
+	}
+}
+
+func ValidCoordsFormat(numberArgs int) {
+	if numberArgs != 3 {
+		fmt.Println("mauvais format coords")
+		os.Exit(1)
+	}
+}
+
+func ValidNumberArgs(lineData string, mode string) {
+	switch mode {
+	case "rooms":
+
+		data := strings.Split(lineData, " ")
+		if len(data) != 3 {
+			fmt.Println("pas assez d'args dans la room")
+			os.Exit(1)
+		}
+	case "links":
+
+		switch {
+		case len(lineData) != 3:
+			fmt.Println("trop ou pas assez d'args dans le link")
+			os.Exit(1)
+		case lineData[1] != '-':
+			fmt.Println("mauvais format")
+			os.Exit(1)
+		}
+	}
+}

@@ -2,11 +2,14 @@ package main
 
 import (
 	"fmt"
+	"lemIn/internal/errors"
 	"lemIn/internal/parser"
 )
 
 func main() {
-	ants, rooms, links, startedId, endedId := parser.Parser()
+	ants, rooms, links, startedId, endedId, totalAnt := parser.Parser()
+
+	errors.ErrorCheck(ants, rooms, links, startedId, endedId, totalAnt)
 
 	for _, ant := range ants {
 		fmt.Print("ANT: ")

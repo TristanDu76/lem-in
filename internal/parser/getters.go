@@ -2,10 +2,14 @@ package parser
 
 import (
 	"fmt"
+	"lemIn/internal/errors"
 	"lemIn/models"
+	"os"
 	"strconv"
 	"strings"
 )
+
+//
 
 func GetLinks(datas []string, rooms *[]models.Room, links *[]models.Link) {
 
@@ -14,22 +18,26 @@ func GetLinks(datas []string, rooms *[]models.Room, links *[]models.Link) {
 
 		var roomName1 string
 		var roomName2 string
+		var constructName string
 		var correctRooms []models.Room
 
 		if strings.Contains(lineData, "-") {
+			errors.ValidNumberArgs(lineData, "links")
 			for _, rData := range lineData {
 				if rData == '-' || rData == ' ' {
-					continue
+					if roomName1 == "" {
+						roomName1 = constructName
+						constructName = ""
+						continue
+					}
 				}
-
-				if roomName1 != "" {
-					roomName2 = string(rData)
-					continue
-				}
-
-				roomName1 = string(rData)
+				constructName += string(rData)
 				continue
 			}
+
+			roomName2 = constructName
+		} else {
+			continue
 		}
 
 		for _, room := range *rooms {
@@ -43,27 +51,42 @@ func GetLinks(datas []string, rooms *[]models.Room, links *[]models.Link) {
 			}
 		}
 
-		if len(correctRooms) > 0 {
+		switch len(correctRooms) {
+		case 2:
 			link := models.Link{
 				Room1: &correctRooms[0],
 				Room2: &correctRooms[1],
 			}
 
 			*links = append(*links, link)
+		default:
+			if i != len(datas)-1 {
+				os.Exit(1)
+			}
 		}
 	}
 }
+
+// one end and one start id, if not, print error and os.exit
 
 func GetStartEndRoom(datas []string) (string, string) {
 	var startedId string
 	var endedId string
 
 	for i := 0; i < len(datas); i++ {
-		switch datas[i] {
-		case "##start":
+		switch {
+		case datas[i] == "##start":
+			if len(startedId) != 0 {
+				//TO-DO: error
+			}
 			startedId = datas[i+1]
-		case "##end":
+			continue
+		case datas[i] == "##end":
+			if len(endedId) != 0 {
+				//TO-DO: error
+			}
 			endedId = datas[i+1]
+			continue
 		default:
 			// TO-DO: error
 		}
@@ -96,12 +119,15 @@ func GetRooms(datas []string, rooms *[]models.Room) {
 			continue
 		}
 
+		errors.ValidNumberArgs(lineData, "rooms")
+
 		var nameRoom string
 		var constructName string
+
 		var roomCoordX int
 		var roomCoordY int
 
-		for _, rData := range lineData {
+		for i, rData := range lineData {
 			if string(rData) == " " && nameRoom == "" {
 				nameRoom = constructName
 				constructName = ""
@@ -114,8 +140,13 @@ func GetRooms(datas []string, rooms *[]models.Room) {
 			}
 
 			if nameRoom != "" && roomCoordX == 0 {
+				errors.ValidCoordsFormat(len(lineData[i:]))
 				if string(rData) == " " {
 					continue
+				}
+
+				if string(rData) == "" {
+					fmt.Println("empty")
 				}
 
 				xNumber, err := strconv.Atoi(string(rData))

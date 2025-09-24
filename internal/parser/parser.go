@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-func Parser() ([]models.Ant, []models.Room, []models.Link, string, string) {
+func Parser() ([]models.Ant, []models.Room, []models.Link, string, string, int) {
 	datas := strings.Split(string(input.ReadFile()), "\n")
 
 	var links []models.Link
@@ -26,5 +26,5 @@ func Parser() ([]models.Ant, []models.Room, []models.Link, string, string) {
 	GetRooms(datas, &rooms)
 	GetLinks(datas, &rooms, &links)
 
-	return ants, rooms, links, startedId, endedId
+	return ants, rooms, links, startedId, endedId, totalAnt
 }
