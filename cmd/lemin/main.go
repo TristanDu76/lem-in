@@ -6,7 +6,7 @@ import (
 )
 
 func main() {
-	ants, rooms, startedId, endedId := parser.Parser()
+	ants, rooms, links, startedId, endedId := parser.Parser()
 
 	for _, ant := range ants {
 		fmt.Print("ANT: ")
@@ -16,6 +16,14 @@ func main() {
 	for _, room := range rooms {
 		fmt.Print("ROOM: ")
 		fmt.Println(room)
+	}
+
+	for _, link := range links {
+		fmt.Println("LINK: ")
+		fmt.Print("- ROOM 1: ")
+		fmt.Println(link.Room1)
+		fmt.Print("- ROOM 2: ")
+		fmt.Println(link.Room2)
 	}
 
 	fmt.Println("START ON: " + startedId)

@@ -8,11 +8,12 @@ import (
 	"strings"
 )
 
-func Parser() ([]models.Ant, []models.Room, string, string) {
+func Parser() ([]models.Ant, []models.Room, []models.Link, string, string) {
 	datas := strings.Split(string(input.ReadFile()), "\n")
 
 	var ants []models.Ant
 	var rooms []models.Room
+	var links []models.Link
 
 	totalAnt, err := strconv.Atoi(datas[0])
 	if err != nil {
@@ -37,7 +38,11 @@ func Parser() ([]models.Ant, []models.Room, string, string) {
 	for i := 1; i < len(datas); i++ {
 		lineData := datas[i]
 
-		if strings.Contains(lineData, "##") || strings.Contains(lineData, "-") {
+		if strings.Contains(lineData, "##") {
+			continue
+		}
+
+		if strings.Contains(lineData, "-") {
 			continue
 		}
 
@@ -108,5 +113,51 @@ func Parser() ([]models.Ant, []models.Room, string, string) {
 		ants = append(ants, ant)
 	}
 
-	return ants, rooms, startedId, endedId
+	SearchRoom(datas, rooms, &links)
+
+	return ants, rooms, links, startedId, endedId
+}
+
+func SearchRoom(datas []string, rooms []models.Room, links *[]models.Link) {
+
+	for i := 1; i < len(datas); i++ {
+		lineData := datas[i]
+
+		var roomName1 string
+		var roomName2 string
+		var correctRooms []models.Room
+
+		if strings.Contains(lineData, "-") {
+			for _, rData := range lineData {
+				if rData == '-' || rData == ' ' {
+					continue
+				}
+
+				if roomName1 != "" {
+					roomName2 = string(rData)
+					continue
+				}
+
+				roomName1 = string(rData)
+				continue
+			}
+		}
+
+		for _, room := range rooms {
+			if room.Name == roomName1 {
+				correctRooms = append(correctRooms, room)
+			} else if room.Name == roomName2 {
+				correctRooms = append(correctRooms, room)
+			}
+		}
+
+		if len(correctRooms) > 0 {
+			link := models.Link{
+				Room1: &correctRooms[0],
+				Room2: &correctRooms[1],
+			}
+
+			*links = append(*links, link)
+		}
+	}
 }
