@@ -10,6 +10,7 @@ import (
 func ErrorCheck(ants []models.Ant, rooms []models.Room, links []models.Link, startedId string, endedId string, totalAnt int) {
 	MinimalAnt(totalAnt)
 	ValidRoomFormat(rooms)
+	CheckDontHaveLink(rooms, links)
 }
 
 func MinimalAnt(totalAnt int) {
@@ -101,5 +102,20 @@ func ValidNumberStartEnd(datas []string) {
 	if numEnd != 1 {
 		fmt.Println("mauvais nb de end")
 		os.Exit(1)
+	}
+}
+
+func CheckDontHaveLink(rooms []models.Room, links []models.Link) {
+	for _, room := range rooms {
+		var linkFound bool
+		for _, link := range links {
+			if room == *link.Room1 || room == *link.Room2 {
+				linkFound = true
+			}
+		}
+		if !linkFound {
+			fmt.Println("pas de link trouvé pour la room", room.Name)
+			os.Exit(1)
+		}
 	}
 }
