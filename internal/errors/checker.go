@@ -3,6 +3,7 @@ package errors
 import (
 	"fmt"
 	"lemIn/models"
+	"lemIn/utils"
 	"os"
 )
 
@@ -13,8 +14,8 @@ func ErrorCheck(ants []models.Ant, rooms []models.Room, links []models.Link, sta
 }
 
 func MinimalAnt(totalAnt int) {
-	if totalAnt <= 0 {
-		fmt.Println("erreur nb fourmis")
+	if totalAnt < utils.MinQuantityAntToStart {
+		fmt.Printf(utils.ErrorNumberAnt)
 		os.Exit(1)
 	}
 }
@@ -25,7 +26,7 @@ func UniqueRoomCheck(rooms []models.Room) {
 	seenName := make(map[string]bool)
 	for _, room := range rooms {
 		if seenName[room.Name] {
-			fmt.Println("doublon name trouvé")
+			fmt.Printf(utils.ErrorNotUniqueRoomName, room.Name)
 			os.Exit(1)
 		}
 		seenName[room.Name] = true
@@ -36,7 +37,7 @@ func UniqueRoomCheck(rooms []models.Room) {
 	for _, room := range rooms {
 		coord := [2]int{room.X, room.Y}
 		if seenCoord[coord] {
-			fmt.Println("doublon coords trouvé")
+			fmt.Printf(utils.ErrorNotUniqueRoomCoords, room.Name)
 			os.Exit(1)
 		}
 		seenCoord[coord] = true
@@ -52,7 +53,7 @@ func CheckDontHaveLink(rooms []models.Room, links []models.Link) {
 			}
 		}
 		if !linkFound {
-			fmt.Println("pas de link trouvé pour la room", room.Name)
+			fmt.Printf(utils.ErrorNotLinkForThisRoom, room.Name)
 			os.Exit(1)
 		}
 	}
