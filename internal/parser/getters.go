@@ -70,6 +70,8 @@ func GetLinks(datas []string, rooms *[]models.Room, links *[]models.Link) {
 // one end and one start id, if not, print error and os.exit
 
 func GetStartEndRoom(datas []string) (string, string) {
+	errors.ValidNumberStartEnd(datas)
+
 	var startedId string
 	var endedId string
 
