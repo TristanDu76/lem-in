@@ -48,7 +48,7 @@ func CheckDontHaveLink(rooms []models.Room, links []models.Link) {
 	for _, room := range rooms {
 		var linkFound bool
 		for _, link := range links {
-			if room == *link.Room1 || room == *link.Room2 {
+			if room.Name == link.Room1.Name || room.Name == link.Room2.Name {
 				linkFound = true
 			}
 		}

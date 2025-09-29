@@ -28,3 +28,11 @@ func Parser() ([]models.Ant, []models.Room, []models.Link, string, string, int) 
 
 	return ants, rooms, links, startedId, endedId, totalAnt
 }
+
+func BuildAdjency(links []models.Link) {
+	for _, link := range links {
+		link.Room1.Neighbors = append(link.Room1.Neighbors, link.Room2)
+		link.Room2.Neighbors = append(link.Room2.Neighbors, link.Room1)
+
+	}
+}
