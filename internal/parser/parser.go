@@ -13,7 +13,7 @@ func Parser() ([]models.Ant, []*models.Room, []models.Link, string, string, int)
 
 	var links []models.Link
 	var ants []models.Ant
-	var rooms []*models.Room // slice of pointers now ✅
+	var rooms []*models.Room
 
 	totalAnt, err := strconv.Atoi(datas[0])
 	if err != nil {

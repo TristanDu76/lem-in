@@ -5,6 +5,7 @@ package utils
 var FilePath string = "./assets/"
 var StartKey string = "##start"
 var EndKey string = "##end"
+var PrefixCommentsKey string = "##"
 var SeparatorLinkKey string = "-"
 var SeparatorRoomKey string = " "
 var MinQuantityAntToStart int = 1

@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"lemIn/internal/errors"
 	"lemIn/models"
+	"lemIn/utils"
 	"os"
 	"strconv"
 	"strings"
@@ -20,10 +21,10 @@ func GetLinks(datas []string, rooms *[]*models.Room, links *[]models.Link) {
 		var constructName string
 		var correctRooms []*models.Room
 
-		if strings.Contains(lineData, "-") {
+		if strings.Contains(lineData, utils.SeparatorLinkKey) {
 			errors.ValidNumberArgs(lineData, "links")
 			for _, rData := range lineData {
-				if rData == '-' || rData == ' ' {
+				if string(rData) == utils.SeparatorLinkKey || string(rData) == utils.SeparatorRoomKey {
 					if roomName1 == "" {
 						roomName1 = constructName
 						constructName = ""
@@ -70,13 +71,13 @@ func GetStartEndRoom(datas []string) (string, string) {
 
 	for i := 0; i < len(datas); i++ {
 		switch {
-		case datas[i] == "##start":
+		case datas[i] == utils.StartKey:
 			if len(startedId) != 0 {
 				//TO-DO: error
 			}
 			startedId = datas[i+1]
 			continue
-		case datas[i] == "##end":
+		case datas[i] == utils.EndKey:
 			if len(endedId) != 0 {
 				//TO-DO: error
 			}
@@ -106,7 +107,7 @@ func GetRooms(datas []string, rooms *[]*models.Room) {
 	for i := 1; i < len(datas); i++ {
 		lineData := datas[i]
 
-		if strings.Contains(lineData, "##") || strings.Contains(lineData, "-") {
+		if strings.Contains(lineData, utils.PrefixCommentsKey) || strings.Contains(lineData, utils.SeparatorLinkKey) {
 			continue
 		}
 
@@ -118,7 +119,7 @@ func GetRooms(datas []string, rooms *[]*models.Room) {
 		var roomCoordY int
 
 		for i, rData := range lineData {
-			if string(rData) == " " && nameRoom == "" {
+			if string(rData) == utils.SeparatorRoomKey && nameRoom == "" {
 				nameRoom = constructName
 				constructName = ""
 				continue
