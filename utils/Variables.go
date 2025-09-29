@@ -37,3 +37,5 @@ var ErrorNotLinkForThisRoom = string(ErrorPrefixMessage + Red + "Room %s haven't
 
 var ErrorCoordsFormat = string(ErrorPrefixMessage + Red + "Room %s haven't good coords format " + Yellow + "(format is : ID x y)\n" + Reset)
 var ErrorNotCorrectNumberArgLinks = string(ErrorPrefixMessage + Red + "Bad correct format for links" + Yellow + "(format is : ID-ID)\n" + Reset)
+
+var ErrorVarConvert = string(ErrorPrefixMessage + Red + "Error to convert %s " + Yellow + "(error : %s)\n" + Reset)

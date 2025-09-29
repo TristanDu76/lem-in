@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"lemIn/internal/input"
 	"lemIn/models"
+	"lemIn/utils"
 	"strconv"
 	"strings"
 )
@@ -17,7 +18,7 @@ func Parser() ([]models.Ant, []*models.Room, []models.Link, string, string, int)
 
 	totalAnt, err := strconv.Atoi(datas[0])
 	if err != nil {
-		fmt.Println("erreur") // TODO: improve error handling
+		fmt.Printf(utils.ErrorVarConvert, totalAnt, err)
 	}
 
 	startedId, endedId := GetStartEndRoom(datas)

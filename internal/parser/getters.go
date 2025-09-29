@@ -53,10 +53,6 @@ func GetLinks(datas []string, rooms *[]*models.Room, links *[]models.Link) {
 				Room2: correctRooms[1],
 			}
 			*links = append(*links, link)
-		} else {
-			if i != len(datas)-1 {
-				os.Exit(1)
-			}
 		}
 	}
 }
@@ -72,19 +68,11 @@ func GetStartEndRoom(datas []string) (string, string) {
 	for i := 0; i < len(datas); i++ {
 		switch {
 		case datas[i] == utils.StartKey:
-			if len(startedId) != 0 {
-				//TO-DO: error
-			}
 			startedId = datas[i+1]
 			continue
 		case datas[i] == utils.EndKey:
-			if len(endedId) != 0 {
-				//TO-DO: error
-			}
 			endedId = datas[i+1]
 			continue
-		default:
-			// TO-DO: error
 		}
 	}
 
@@ -138,7 +126,8 @@ func GetRooms(datas []string, rooms *[]*models.Room) {
 
 				xNumber, err := strconv.Atoi(string(rData))
 				if err != nil {
-					fmt.Println("erreur")
+					fmt.Printf(utils.ErrorVarConvert, xNumber, err)
+					os.Exit(1)
 				}
 				roomCoordX = xNumber
 				continue
@@ -151,7 +140,8 @@ func GetRooms(datas []string, rooms *[]*models.Room) {
 
 				yNumber, err := strconv.Atoi(string(rData))
 				if err != nil {
-					fmt.Println("erreur")
+					fmt.Printf(utils.ErrorVarConvert, yNumber, err)
+					os.Exit(1)
 				}
 				roomCoordY = yNumber
 			}
