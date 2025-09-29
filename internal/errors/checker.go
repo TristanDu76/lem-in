@@ -7,7 +7,7 @@ import (
 	"os"
 )
 
-func ErrorCheck(ants []models.Ant, rooms []models.Room, links []models.Link, startedId string, endedId string, totalAnt int) {
+func ErrorCheck(ants []models.Ant, rooms []*models.Room, links []models.Link, startedId string, endedId string, totalAnt int) {
 	MinimalAnt(totalAnt)
 	UniqueRoomCheck(rooms)
 	CheckDontHaveLink(rooms, links)
@@ -20,9 +20,8 @@ func MinimalAnt(totalAnt int) {
 	}
 }
 
-func UniqueRoomCheck(rooms []models.Room) {
-
-	// Check if rooms has unique name
+func UniqueRoomCheck(rooms []*models.Room) {
+	// Check if rooms have unique names
 	seenName := make(map[string]bool)
 	for _, room := range rooms {
 		if seenName[room.Name] {
@@ -32,7 +31,7 @@ func UniqueRoomCheck(rooms []models.Room) {
 		seenName[room.Name] = true
 	}
 
-	// Check if rooms has unique coords
+	// Check if rooms have unique coordinates
 	seenCoord := make(map[[2]int]bool)
 	for _, room := range rooms {
 		coord := [2]int{room.X, room.Y}
@@ -44,12 +43,14 @@ func UniqueRoomCheck(rooms []models.Room) {
 	}
 }
 
-func CheckDontHaveLink(rooms []models.Room, links []models.Link) {
+func CheckDontHaveLink(rooms []*models.Room, links []models.Link) {
 	for _, room := range rooms {
-		var linkFound bool
+		linkFound := false
 		for _, link := range links {
-			if room.Name == link.Room1.Name || room.Name == link.Room2.Name {
+			// Compare by pointer directly (or Name if you prefer)
+			if room == link.Room1 || room == link.Room2 {
 				linkFound = true
+				break
 			}
 		}
 		if !linkFound {

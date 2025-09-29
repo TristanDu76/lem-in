@@ -11,15 +11,14 @@ import (
 
 //
 
-func GetLinks(datas []string, rooms *[]models.Room, links *[]models.Link) {
-
+func GetLinks(datas []string, rooms *[]*models.Room, links *[]models.Link) {
 	for i := 1; i < len(datas); i++ {
 		lineData := datas[i]
 
 		var roomName1 string
 		var roomName2 string
 		var constructName string
-		var correctRooms []models.Room
+		var correctRooms []*models.Room
 
 		if strings.Contains(lineData, "-") {
 			errors.ValidNumberArgs(lineData, "links")
@@ -32,9 +31,7 @@ func GetLinks(datas []string, rooms *[]models.Room, links *[]models.Link) {
 					}
 				}
 				constructName += string(rData)
-				continue
 			}
-
 			roomName2 = constructName
 		} else {
 			continue
@@ -46,20 +43,16 @@ func GetLinks(datas []string, rooms *[]models.Room, links *[]models.Link) {
 				correctRooms = append(correctRooms, room)
 			case roomName2:
 				correctRooms = append(correctRooms, room)
-			default:
-				continue
 			}
 		}
 
-		switch len(correctRooms) {
-		case 2:
+		if len(correctRooms) == 2 {
 			link := models.Link{
-				Room1: &correctRooms[0],
-				Room2: &correctRooms[1],
+				Room1: correctRooms[0],
+				Room2: correctRooms[1],
 			}
-
 			*links = append(*links, link)
-		default:
+		} else {
 			if i != len(datas)-1 {
 				os.Exit(1)
 			}
@@ -109,15 +102,11 @@ func GetAnts(totalAnt int, startedId string, ants *[]models.Ant) {
 	}
 }
 
-func GetRooms(datas []string, rooms *[]models.Room) {
+func GetRooms(datas []string, rooms *[]*models.Room) {
 	for i := 1; i < len(datas); i++ {
 		lineData := datas[i]
 
-		if strings.Contains(lineData, "##") {
-			continue
-		}
-
-		if strings.Contains(lineData, "-") {
+		if strings.Contains(lineData, "##") || strings.Contains(lineData, "-") {
 			continue
 		}
 
@@ -125,7 +114,6 @@ func GetRooms(datas []string, rooms *[]models.Room) {
 
 		var nameRoom string
 		var constructName string
-
 		var roomCoordX int
 		var roomCoordY int
 
@@ -147,16 +135,10 @@ func GetRooms(datas []string, rooms *[]models.Room) {
 					continue
 				}
 
-				if string(rData) == "" {
-					fmt.Println("empty")
-				}
-
 				xNumber, err := strconv.Atoi(string(rData))
 				if err != nil {
-					// TO-DO: error
 					fmt.Println("erreur")
 				}
-
 				roomCoordX = xNumber
 				continue
 			}
@@ -168,16 +150,13 @@ func GetRooms(datas []string, rooms *[]models.Room) {
 
 				yNumber, err := strconv.Atoi(string(rData))
 				if err != nil {
-					// TO-DO: error
 					fmt.Println("erreur")
 				}
-
 				roomCoordY = yNumber
-				continue
 			}
 		}
 
-		room := models.Room{
+		room := &models.Room{
 			Name:    nameRoom,
 			X:       roomCoordX,
 			Y:       roomCoordY,
