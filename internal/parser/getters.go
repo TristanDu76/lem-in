@@ -159,3 +159,10 @@ func GetRooms(datas []string, rooms *[]*models.Room) {
 		*rooms = append(*rooms, room)
 	}
 }
+
+func GetNeighbors(links []models.Link) {
+	for _, link := range links {
+		link.Room1.Neighbors = append(link.Room1.Neighbors, link.Room2)
+		link.Room2.Neighbors = append(link.Room2.Neighbors, link.Room1)
+	}
+}

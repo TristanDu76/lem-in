@@ -9,7 +9,7 @@ import (
 func main() {
 	ants, rooms, links, startedId, endedId, totalAnt := parser.Parser()
 
-	parser.BuildAdjency(links)
+	parser.GetNeighbors(links)
 
 	errors.ErrorCheck(ants, rooms, links, startedId, endedId, totalAnt)
 
