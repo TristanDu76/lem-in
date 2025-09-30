@@ -7,12 +7,22 @@ import (
 	"strings"
 )
 
+// This function check if have good format for rooms [<CoordX><Space><CoordY>].
+//
+// @param int 				: Number of args founded per line (get on data.txt (on GetRooms and GetLinks functions))
+// @return error 			: Error message on utils package and Exit with error status code 1 (general error code)
+
 func ValidCoordsFormat(numberArgs int) {
 	if numberArgs != 3 {
 		fmt.Printf(utils.ErrorCoordsFormat)
 		os.Exit(1)
 	}
 }
+
+// This function check if have good format for rooms and links (room: [<ID><Space><CoordX><CoordY>] | link: [<ID1><-><ID2>]).
+//
+// @param string 			: This string contain a line from data.txt (this string provided from GetRooms and GetLinks)
+// @return error 			: Error message on utils package and Exit with error status code 1 (general error code)
 
 func ValidNumberArgs(lineData string, mode string) {
 	switch mode {
@@ -35,6 +45,14 @@ func ValidNumberArgs(lineData string, mode string) {
 		}
 	}
 }
+
+// This function check if have good number of startkey and endkey.
+//
+// @param string 			: This string contain all datas
+// @return error 			: Error message on utils package and Exit with error status code 1 (general error code)
+//
+// Range all line of data.txt (get from GetStartEndRoom) and count number of startkey and endkey.
+// If zero or more than one start/end key is found, return an error.
 
 func ValidNumberStartEnd(datas []string) {
 	var numStart int
