@@ -80,3 +80,17 @@ func ValidNumberStartEnd(datas []string) {
 		os.Exit(1)
 	}
 }
+
+// This function check if have good number of args in launch command on the terminal.
+//
+// @param []string 			: This string contain command executed (with os.Args on ReadFile function)
+// @return error 			: Error message on utils package and Exit with error status code 1 (general error code)
+//
+// If have not enough or too many args, return error.
+
+func ValidNumberArgsInput(args []string) {
+	if len(args) != 2 {
+		fmt.Printf(utils.ErrorNotCorrectNumberArgInput)
+		os.Exit(1)
+	}
+}

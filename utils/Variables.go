@@ -9,6 +9,7 @@ var PrefixCommentsKey string = "##"
 var SeparatorLinkKey string = "-"
 var SeparatorRoomKey string = " "
 var MinQuantityAntToStart int = 1
+var LaunchProgram string = "go run <path> data.txt"
 
 // COLORS
 
@@ -39,3 +40,5 @@ var ErrorCoordsFormat = string(ErrorPrefixMessage + Red + "Room %s haven't good 
 var ErrorNotCorrectNumberArgLinks = string(ErrorPrefixMessage + Red + "Bad correct format for links" + Yellow + "(format is : ID-ID)\n" + Reset)
 
 var ErrorVarConvert = string(ErrorPrefixMessage + Red + "Error to convert %s " + Yellow + "(error : %s)\n" + Reset)
+var ErrorReadFile = string(ErrorPrefixMessage + Red + "Error to read %s file " + Yellow + "(error : %s)\n" + Reset)
+var ErrorNotCorrectNumberArgInput = string(ErrorPrefixMessage + Red + "Not valid number of args " + Yellow + "(format is : " + LaunchProgram + ")" + Reset)
