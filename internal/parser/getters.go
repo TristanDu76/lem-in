@@ -10,7 +10,13 @@ import (
 	"strings"
 )
 
+// This function get links from data file.
 //
+// @param []string 			: List of all datas from function Parser
+// @param *[]*models.Room 	: List of all rooms getted per GetRooms
+// @param *[]models.Link	: List of all links getted per GetLinks
+//
+// @fill *[]models.Link 	: All links getted on data file with format (<ID Room1><-><ID Room2>)
 
 func GetLinks(datas []string, rooms *[]*models.Room, links *[]models.Link) {
 	for i := 1; i < len(datas); i++ {
@@ -57,7 +63,12 @@ func GetLinks(datas []string, rooms *[]*models.Room, links *[]models.Link) {
 	}
 }
 
-// one end and one start id, if not, print error and os.exit
+// This function get position of start and end rooms.
+//
+// @param []string 			: List of all datas from function Parser
+//
+// @return string 			: Name and coords of starting room
+// @return string 			: Name and coords of ending room
 
 func GetStartEndRoom(datas []string) (string, string) {
 	errors.ValidNumberStartEnd(datas)
@@ -79,6 +90,15 @@ func GetStartEndRoom(datas []string) (string, string) {
 	return startedId, endedId
 }
 
+// This functions create all ants.
+//
+// @param int 				: Number of ants required
+// @param string 			: ID of started room (for set default position of any ants)
+// @param *[]models.Ant 	: List of all ants (filled by this function)
+//
+// @fill *[]models.Ant 		: Create all ants with total number of ants from data file
+// @return string 			: Name and coords of ending room
+
 func GetAnts(totalAnt int, startedId string, ants *[]models.Ant) {
 	for i := 1; i < totalAnt+1; i++ {
 		ant := models.Ant{
@@ -90,6 +110,14 @@ func GetAnts(totalAnt int, startedId string, ants *[]models.Ant) {
 		*ants = append(*ants, ant)
 	}
 }
+
+// This functions get all rooms.
+//
+// @param []string 			: List of all datas from function Parser
+// @param *[]*models.Room 	: List of all ants (filled by this function)
+//
+// @fill *[]models.Room 	: All rooms getted on data file with format (<ID><Space><CoordX><CoordY>)
+// @return string 			: Name and coords of ending room
 
 func GetRooms(datas []string, rooms *[]*models.Room) {
 	for i := 1; i < len(datas); i++ {
@@ -159,6 +187,12 @@ func GetRooms(datas []string, rooms *[]*models.Room) {
 		*rooms = append(*rooms, room)
 	}
 }
+
+// This functions get all links.
+//
+// @param []models.Link 	: List of all ants (filled by this function)
+//
+// @fill []models.Link 	: Fill the "Neighbors" table with all room linked with this room.
 
 func GetNeighbors(links []models.Link) {
 	for _, link := range links {
