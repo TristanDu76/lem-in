@@ -6,50 +6,33 @@ import (
 	"os"
 )
 
-func PathFinder(ants []*models.Ant, rooms []*models.Room, links []models.Link, startedId string, endedId string) {
-	//TO-DO: refaire au propre, temporaire
-	startedName := ""
-	endedName := ""
-	for _, r := range startedId {
-		if r == ' ' {
-			break
-		}
-		startedName += string(r)
-	}
+// This function call goods functions for get correct path.
+//
+// @param []*models.Ant			: Table of all ants
+// @param []*models.Room		: Table of all rooms
+// @param string				: Start room ID (and coords)
+// @param string				: End room ID (and coords)
+//
+// This function call multiple function.
+// SetUpEndStart to get name of started and ended room.
+// FoundPath to get a correct path to ended room.
 
-	for _, r := range endedId {
-		if r == ' ' {
-			break
-		}
-		endedName += string(r)
-	}
-
+func PathFinder(ants []*models.Ant, rooms []*models.Room, startedId string, endedId string) {
+	startedName, endedName := SetUpEndAndStart(rooms, startedId, endedId)
 	FoundPath(rooms, startedName, endedName)
 }
 
-func BuildShortestPath(parent map[string]string, startedName string, endedName string) string {
-	var path []string
-	actualNode := endedName
-
-	for actualNode != startedName {
-		path = append([]string{actualNode}, path...)
-		actualNode = parent[actualNode]
-	}
-
-	path = append([]string{startedName}, path...)
-
-	result := ""
-	for i, room := range path {
-		result += room
-		if i < len(path)-1 {
-			result += " -> "
-		}
-	}
-
-	return result
-}
-
-// Found a path to end room
+// This function get a correct path and call another function for get optimized path.
+//
+// @param []*models.Room		: Table of all rooms
+// @param string				: Start room name
+// @param string				: End room name
+// @return print				: Print result of shortest path
+//
+// Initialized a queue var with all rooms required to be explored (on start, initialized with just startedRoom).
+// Initialize parent map to track where each room was reached from.
+// If ended room find on currentRoom, call BuildShortestPath with parent and get the optimized path.
+// Else if mark State key on true to signified have been added to queue for exploration on this room.
 
 func FoundPath(rooms []*models.Room, startedName string, endedName string) {
 	var startedRoom *models.Room
@@ -86,34 +69,38 @@ func FoundPath(rooms []*models.Room, startedName string, endedName string) {
 			}
 		}
 	}
-
 }
 
-func SetUpEndAndStart(rooms []*models.Room, startedId string, endedId string) {
-	//TO-DO: refaire au propre, temporaire
-	startedName := ""
-	endedName := ""
-	for _, r := range startedId {
-		if r == ' ' {
-			break
-		}
-		startedName += string(r)
+// This function get a optimized path.
+//
+// @param map[string]string		: Map to track where each room was reached from.
+// @param string				: Start room name
+// @param string				: End room name
+// @return string				: Result formatted of the shortest path.
+//
+// Initialize the final path and add the most optimized path from started room to ended room.
+// Prepend each room to the path to maintain correct order (start to end).
+// Move to the parent room (where the current room was reached from).
+// And finally add the started room name at the start of path.
+
+func BuildShortestPath(parent map[string]string, startedName string, endedName string) string {
+	var path []string
+	currentRoomName := endedName
+
+	for currentRoomName != startedName {
+		path = append([]string{currentRoomName}, path...)
+		currentRoomName = parent[currentRoomName]
 	}
 
-	for _, r := range endedId {
-		if r == ' ' {
-			break
+	path = append([]string{startedName}, path...)
+
+	result := ""
+	for i, room := range path {
+		result += room
+		if i < len(path)-1 {
+			result += " -> "
 		}
-		endedName += string(r)
 	}
 
-	for _, room := range rooms {
-		roomId := room.Name
-		switch roomId {
-		case startedName:
-			room.IsStart = true
-		case endedName:
-			room.IsEnd = true
-		}
-	}
+	return result
 }

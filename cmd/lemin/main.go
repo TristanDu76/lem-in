@@ -37,7 +37,7 @@ func main() {
 	fmt.Println("START ON: " + startedId)
 	fmt.Println("END ON: " + endedId)
 
-	pathfinder.PathFinder(ants, rooms, links, startedId, endedId)
+	pathfinder.PathFinder(ants, rooms, startedId, endedId)
 
 	for _, ant := range ants {
 		if ant.RoomName == "3" {
