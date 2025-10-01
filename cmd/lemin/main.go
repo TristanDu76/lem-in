@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"lemIn/internal/errors"
 	"lemIn/internal/parser"
+	"lemIn/internal/pathfinder"
 )
 
 func main() {
@@ -12,6 +13,8 @@ func main() {
 	parser.GetNeighbors(links)
 
 	errors.ErrorCheck(ants, rooms, links, startedId, endedId, totalAnt)
+
+	pathfinder.SetUpEndAndStart(rooms, startedId, endedId)
 
 	for _, ant := range ants {
 		fmt.Print("ANT: ")
@@ -33,4 +36,12 @@ func main() {
 
 	fmt.Println("START ON: " + startedId)
 	fmt.Println("END ON: " + endedId)
+
+	pathfinder.PathFinder(ants, rooms, links, startedId, endedId)
+
+	for _, ant := range ants {
+		if ant.RoomName == "3" {
+			fmt.Println(ant)
+		}
+	}
 }

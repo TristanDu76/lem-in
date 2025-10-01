@@ -99,7 +99,7 @@ func GetStartEndRoom(datas []string) (string, string) {
 // @fill *[]models.Ant 		: Create all ants with total number of ants from data file
 // @return string 			: Name and coords of ending room
 
-func GetAnts(totalAnt int, startedId string, ants *[]models.Ant) {
+func GetAnts(totalAnt int, startedId string, ants *[]*models.Ant) {
 	for i := 1; i < totalAnt+1; i++ {
 		ant := models.Ant{
 			Id:       i,
@@ -107,7 +107,7 @@ func GetAnts(totalAnt int, startedId string, ants *[]models.Ant) {
 			Ended:    false,
 			Started:  false,
 		}
-		*ants = append(*ants, ant)
+		*ants = append(*ants, &ant)
 	}
 }
 

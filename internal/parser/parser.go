@@ -9,11 +9,11 @@ import (
 	"strings"
 )
 
-func Parser() ([]models.Ant, []*models.Room, []models.Link, string, string, int) {
+func Parser() ([]*models.Ant, []*models.Room, []models.Link, string, string, int) {
 	datas := strings.Split(string(input.ReadFile()), "\n")
 
 	var links []models.Link
-	var ants []models.Ant
+	var ants []*models.Ant
 	var rooms []*models.Room
 
 	totalAnt, err := strconv.Atoi(datas[0])

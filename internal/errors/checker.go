@@ -21,7 +21,7 @@ import (
 // UniqueRoomCheck verifies if there is no unique room.
 // CheckDontHaveLink verifies if a room haven't link with another room.
 
-func ErrorCheck(ants []models.Ant, rooms []*models.Room, links []models.Link, startedId string, endedId string, totalAnt int) {
+func ErrorCheck(ants []*models.Ant, rooms []*models.Room, links []models.Link, startedId string, endedId string, totalAnt int) {
 	MinimalAnt(totalAnt)
 	UniqueRoomCheck(rooms)
 	CheckDontHaveLink(rooms, links)
