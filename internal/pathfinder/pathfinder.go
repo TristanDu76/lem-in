@@ -3,7 +3,6 @@ package pathfinder
 import (
 	"fmt"
 	"lemIn/models"
-	"os"
 )
 
 // This function call goods functions for get correct path.
@@ -17,7 +16,7 @@ import (
 // SetUpEndStart to get name of started and ended room.
 // FoundPath to get a correct path to ended room.
 
-func PathFinder(ants []*models.Ant, rooms []*models.Room, startedId string, endedId string) {
+func PathFinder(rooms []*models.Room, startedId string, endedId string) {
 	startedName, endedName := SetUpEndAndStart(rooms, startedId, endedId)
 	FoundPath(rooms, startedName, endedName)
 }
@@ -36,6 +35,9 @@ func PathFinder(ants []*models.Ant, rooms []*models.Room, startedId string, ende
 
 func FoundPath(rooms []*models.Room, startedName string, endedName string) {
 	var startedRoom *models.Room
+	paths := make(map[int][]*models.Room)
+	idPath := 0
+	usedRooms := make(map[string]bool)
 
 	for _, room := range rooms {
 		if room.Name == startedName {
@@ -44,31 +46,27 @@ func FoundPath(rooms []*models.Room, startedName string, endedName string) {
 		}
 	}
 
-	queue := []*models.Room{startedRoom}
-	parent := make(map[string]string)
-	result := ""
-	startedRoom.State = true
+	for {
+		ResetUnusedRoom(&rooms)
+		queue := []*models.Room{startedRoom}
 
-	for len(queue) > 0 {
-		currentRoom := queue[0]
-		queue = queue[1:]
+		previousPathCount := len(paths)
 
-		result += currentRoom.Name + " -> "
+		FindAllPaths(rooms, paths, startedRoom, startedName, &idPath, queue, usedRooms)
 
-		if currentRoom.IsEnd {
-			result = BuildShortestPath(parent, startedName, currentRoom.Name)
-			fmt.Println(result)
-			os.Exit(1)
+		if len(paths) == previousPathCount {
+			break
 		}
 
-		for _, neighbor := range currentRoom.Neighbors {
-			if !neighbor.State {
-				neighbor.State = true
-				parent[neighbor.Name] = currentRoom.Name
-				queue = append(queue, neighbor)
+		lastPath := paths[idPath-1]
+		for _, room := range lastPath {
+			if room.Name != startedName && !room.IsEnd {
+				usedRooms[room.Name] = true
 			}
 		}
 	}
+
+	fmt.Println("Tous les chemins trouvés:", paths)
 }
 
 // This function get a optimized path.
@@ -83,24 +81,50 @@ func FoundPath(rooms []*models.Room, startedName string, endedName string) {
 // Move to the parent room (where the current room was reached from).
 // And finally add the started room name at the start of path.
 
-func BuildShortestPath(parent map[string]string, startedName string, endedName string) string {
-	var path []string
-	currentRoomName := endedName
+func BuildShortestPath(parent map[string]*models.Room, startedRoom *models.Room, endRoom *models.Room) []*models.Room {
+	var path []*models.Room
+	currentRoom := endRoom
 
-	for currentRoomName != startedName {
-		path = append([]string{currentRoomName}, path...)
-		currentRoomName = parent[currentRoomName]
+	for currentRoom != startedRoom {
+		path = append([]*models.Room{currentRoom}, path...)
+		currentRoom = parent[currentRoom.Name]
 	}
 
-	path = append([]string{startedName}, path...)
+	path = append([]*models.Room{startedRoom}, path...)
+	return path
+}
 
-	result := ""
-	for i, room := range path {
-		result += room
-		if i < len(path)-1 {
-			result += " -> "
+func ResetUnusedRoom(rooms *[]*models.Room) {
+	for _, room := range *rooms {
+		room.State = false
+	}
+}
+
+func FindAllPaths(rooms []*models.Room, paths map[int][]*models.Room, startedRoom *models.Room, startedName string, idPath *int, queue []*models.Room, usedRooms map[string]bool) {
+
+	parent := make(map[string]*models.Room)
+	startedRoom.State = true
+
+	for len(queue) > 0 {
+		currentRoom := queue[0]
+		queue = queue[1:]
+
+		if currentRoom.IsEnd {
+			paths[*idPath] = BuildShortestPath(parent, startedRoom, currentRoom)
+			*idPath++
+			return
+		}
+
+		for _, neighbor := range currentRoom.Neighbors {
+			if usedRooms[neighbor.Name] && !neighbor.IsEnd {
+				continue
+			}
+
+			if !neighbor.State {
+				neighbor.State = true
+				parent[neighbor.Name] = currentRoom
+				queue = append(queue, neighbor)
+			}
 		}
 	}
-
-	return result
 }

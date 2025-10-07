@@ -41,4 +41,4 @@ var ErrorNotCorrectNumberArgLinks = string(ErrorPrefixMessage + Red + "Bad corre
 
 var ErrorVarConvert = string(ErrorPrefixMessage + Red + "Error to convert %s " + Yellow + "(error : %s)\n" + Reset)
 var ErrorReadFile = string(ErrorPrefixMessage + Red + "Error to read %s file " + Yellow + "(error : %s)\n" + Reset)
-var ErrorNotCorrectNumberArgInput = string(ErrorPrefixMessage + Red + "Not valid number of args " + Yellow + "(format is : " + LaunchProgram + ")" + Reset)
+var ErrorNotCorrectNumberArgInput = string(ErrorPrefixMessage + Red + "Not valid number of args " + Yellow + "(format is : " + LaunchProgram + ")\n" + Reset)

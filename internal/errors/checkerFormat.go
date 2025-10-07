@@ -34,12 +34,14 @@ func ValidNumberArgs(lineData string, mode string) {
 			os.Exit(1)
 		}
 	case "links":
+		parts := strings.Split(lineData, utils.SeparatorLinkKey)
 
-		switch {
-		case len(lineData) != 3:
+		if len(parts) != 2 {
 			fmt.Printf(utils.ErrorNotCorrectNumberArgLinks)
 			os.Exit(1)
-		case string(lineData[1]) != utils.SeparatorLinkKey:
+		}
+
+		if parts[0] == "" || parts[1] == "" {
 			fmt.Printf(utils.ErrorNotCorrectNumberArgLinks)
 			os.Exit(1)
 		}

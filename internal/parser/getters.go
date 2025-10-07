@@ -127,52 +127,25 @@ func GetRooms(datas []string, rooms *[]*models.Room) {
 			continue
 		}
 
-		errors.ValidNumberArgs(lineData, "rooms")
+		parts := strings.Fields(lineData)
 
-		var nameRoom string
-		var constructName string
-		var roomCoordX int
-		var roomCoordY int
+		if len(parts) != 3 {
+			fmt.Printf(utils.ErrorCoordsFormat, lineData)
+			os.Exit(1)
+		}
 
-		for i, rData := range lineData {
-			if string(rData) == utils.SeparatorRoomKey && nameRoom == "" {
-				nameRoom = constructName
-				constructName = ""
-				continue
-			}
+		nameRoom := parts[0]
 
-			if nameRoom == "" {
-				constructName += string(rData)
-				continue
-			}
+		roomCoordX, err := strconv.Atoi(parts[1])
+		if err != nil {
+			fmt.Printf(utils.ErrorVarConvert, parts[1], err)
+			os.Exit(1)
+		}
 
-			if nameRoom != "" && roomCoordX == 0 {
-				errors.ValidCoordsFormat(len(lineData[i:]))
-				if string(rData) == " " {
-					continue
-				}
-
-				xNumber, err := strconv.Atoi(string(rData))
-				if err != nil {
-					fmt.Printf(utils.ErrorVarConvert, xNumber, err)
-					os.Exit(1)
-				}
-				roomCoordX = xNumber
-				continue
-			}
-
-			if roomCoordX > 0 {
-				if string(rData) == " " {
-					continue
-				}
-
-				yNumber, err := strconv.Atoi(string(rData))
-				if err != nil {
-					fmt.Printf(utils.ErrorVarConvert, yNumber, err)
-					os.Exit(1)
-				}
-				roomCoordY = yNumber
-			}
+		roomCoordY, err := strconv.Atoi(parts[2])
+		if err != nil {
+			fmt.Printf(utils.ErrorVarConvert, parts[2], err)
+			os.Exit(1)
 		}
 
 		room := &models.Room{
