@@ -5,6 +5,7 @@ import (
 	"lemIn/internal/errors"
 	"lemIn/utils"
 	"os"
+	"strings"
 )
 
 // This function read a file on stock the result on table of byte.
@@ -18,7 +19,11 @@ func ReadFile() []byte {
 
 	fileName := args[1]
 
-	input, err := os.ReadFile(utils.FilePath + fileName)
+	if !strings.Contains(fileName, "assets/") {
+		fileName = utils.FilePath + fileName
+	}
+
+	input, err := os.ReadFile(fileName)
 	if err != nil {
 		fmt.Println(utils.ErrorReadFile, fileName, err)
 		os.Exit(1)

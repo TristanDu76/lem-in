@@ -91,7 +91,7 @@ func ValidNumberStartEnd(datas []string) {
 // If have not enough or too many args, return error.
 
 func ValidNumberArgsInput(args []string) {
-	if len(args) != 2 {
+	if len(args) <= 1 || len(args) >= 4 {
 		fmt.Printf(utils.ErrorNotCorrectNumberArgInput)
 		os.Exit(1)
 	}

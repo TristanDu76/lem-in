@@ -10,6 +10,7 @@ var SeparatorLinkKey string = "-"
 var SeparatorRoomKey string = " "
 var MinQuantityAntToStart int = 1
 var LaunchProgram string = "go run <path> data.txt"
+var VisualizerBonusLaunchKey string = "BONUS: add \"visualizer\" for 3d visual"
 
 // COLORS
 
@@ -41,7 +42,7 @@ var ErrorNotCorrectNumberArgLinks = string(ErrorPrefixMessage + Red + "Bad corre
 
 var ErrorVarConvert = string(ErrorPrefixMessage + Red + "Error to convert %s " + Yellow + "(error : %s)\n" + Reset)
 var ErrorReadFile = string(ErrorPrefixMessage + Red + "Error to read %s file " + Yellow + "(error : %s)\n" + Reset)
-var ErrorNotCorrectNumberArgInput = string(ErrorPrefixMessage + Red + "Not valid number of args " + Yellow + "(format is : " + LaunchProgram + ")\n" + Reset)
+var ErrorNotCorrectNumberArgInput = string(ErrorPrefixMessage + Red + "Not valid number of args " + Yellow + "(format is : " + LaunchProgram + ") " + Magenta + "(" + VisualizerBonusLaunchKey + ")\n" + Reset)
 
 // OUTPUT
 

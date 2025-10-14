@@ -6,6 +6,8 @@ import (
 	"lemIn/internal/parser"
 	"lemIn/internal/pathfinder"
 	"lemIn/internal/simulator"
+	"lemIn/internal/visualizer"
+	"os"
 )
 
 func main() {
@@ -30,4 +32,9 @@ func main() {
 	// Simulate and print moves
 	moves := simulator.SimulateAntMovements(bestPaths, distribution, totalAnt)
 	output.PrintMoves(moves, endedRoom)
+
+	if len(os.Args) > 2 && os.Args[2] == "visualizer" {
+		// Launch visualizer
+		visualizer.StartVisualization(rooms, links, moves, totalAnt, startedRoom, endedRoom)
+	}
 }
