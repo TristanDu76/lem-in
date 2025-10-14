@@ -1,47 +1,33 @@
 package main
 
 import (
-	"fmt"
 	"lemIn/internal/errors"
+	"lemIn/internal/output"
 	"lemIn/internal/parser"
 	"lemIn/internal/pathfinder"
+	"lemIn/internal/simulator"
 )
 
 func main() {
+	// Parsing datas
 	ants, rooms, links, startedId, endedId, totalAnt := parser.Parser()
 
+	// Get All neighbors
 	parser.GetNeighbors(links)
 
+	// Check if i have error
 	errors.ErrorCheck(ants, rooms, links, startedId, endedId, totalAnt)
 
-	pathfinder.SetUpEndAndStart(rooms, startedId, endedId)
+	// Get start and end room
+	startedRoom, endedRoom := pathfinder.SetUpEndAndStart(rooms, startedId, endedId)
 
-	for _, ant := range ants {
-		fmt.Print("ANT: ")
-		fmt.Println(ant)
-	}
+	// Find all paths
+	allPaths := pathfinder.FindAllPaths(rooms, startedRoom, endedRoom)
 
-	for _, room := range rooms {
-		fmt.Print("ROOM: ")
-		fmt.Println(room)
-	}
+	// Find bests paths with good distribution
+	bestPaths, distribution := simulator.OptimalDistribution(totalAnt, allPaths)
 
-	for _, link := range links {
-		fmt.Println("LINK: ")
-		fmt.Print("- ROOM 1: ")
-		fmt.Println(link.Room1)
-		fmt.Print("- ROOM 2: ")
-		fmt.Println(link.Room2)
-	}
-
-	fmt.Println("START ON: " + startedId)
-	fmt.Println("END ON: " + endedId)
-
-	pathfinder.PathFinder(rooms, startedId, endedId)
-
-	for _, ant := range ants {
-		if ant.RoomName == "3" {
-			fmt.Println(ant)
-		}
-	}
+	// Simulate and print moves
+	moves := simulator.SimulateAntMovements(bestPaths, distribution, totalAnt)
+	output.PrintMoves(moves, endedRoom)
 }

@@ -5,7 +5,7 @@ package utils
 var FilePath string = "./assets/"
 var StartKey string = "##start"
 var EndKey string = "##end"
-var PrefixCommentsKey string = "##"
+var PrefixCommentsKey string = "#"
 var SeparatorLinkKey string = "-"
 var SeparatorRoomKey string = " "
 var MinQuantityAntToStart int = 1
@@ -42,3 +42,10 @@ var ErrorNotCorrectNumberArgLinks = string(ErrorPrefixMessage + Red + "Bad corre
 var ErrorVarConvert = string(ErrorPrefixMessage + Red + "Error to convert %s " + Yellow + "(error : %s)\n" + Reset)
 var ErrorReadFile = string(ErrorPrefixMessage + Red + "Error to read %s file " + Yellow + "(error : %s)\n" + Reset)
 var ErrorNotCorrectNumberArgInput = string(ErrorPrefixMessage + Red + "Not valid number of args " + Yellow + "(format is : " + LaunchProgram + ")\n" + Reset)
+
+// OUTPUT
+
+var CurrentTurn = string(Cyan + "Turn " + Bold + "%d" + Reset + ":\n" + Reset)
+var AntMove = string(Green + "Ant" + Bold + " %d" + Reset + " -> " + Magenta + "Room" + Bold + " %s\n" + Reset)
+var FinalAntMove = string(Green + "Ant" + Bold + " %d" + Reset + " -> " + Red + "finished on room" + Bold + " %s\n" + Reset)
+var SeparatorOutputValues = string("----------\n")

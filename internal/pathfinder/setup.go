@@ -1,42 +1,32 @@
 package pathfinder
 
-import "lemIn/models"
+import (
+	"lemIn/models"
+)
 
 // This function get name of started and ended room.
 //
 // @param []*models.Room		: Table of all rooms
 // @param string				: Start room ID (and coords)
 // @param string				: End room ID (and coords)
-// @return string				: Start room name
-// @return string				: End room name
+// @return *models.Room			: Start room name
+// @return *models.Room			: End room name
 
-func SetUpEndAndStart(rooms []*models.Room, startedId string, endedId string) (string, string) {
-	var startedName string
-	var endedName string
-
-	for _, r := range startedId {
-		if r == ' ' {
-			break
-		}
-		startedName += string(r)
-	}
-
-	for _, r := range endedId {
-		if r == ' ' {
-			break
-		}
-		endedName += string(r)
-	}
+func SetUpEndAndStart(rooms []*models.Room, startedId string, endedId string) (*models.Room, *models.Room) {
+	var startedRoom *models.Room
+	var endedRoom *models.Room
 
 	for _, room := range rooms {
 		roomId := room.Name
 		switch roomId {
-		case startedName:
+		case startedId:
 			room.IsStart = true
-		case endedName:
+			startedRoom = room
+		case endedId:
 			room.IsEnd = true
+			endedRoom = room
 		}
 	}
 
-	return startedName, endedName
+	return startedRoom, endedRoom
 }

@@ -1,130 +1,81 @@
 package pathfinder
 
 import (
-	"fmt"
 	"lemIn/models"
+	"sort"
 )
 
-// This function call goods functions for get correct path.
+// This functions find all paths possibles
 //
-// @param []*models.Ant			: Table of all ants
-// @param []*models.Room		: Table of all rooms
-// @param string				: Start room ID (and coords)
-// @param string				: End room ID (and coords)
+// @param []*models.Room 		: List of all rooms
+// @param *models.Room		 	: Started room
+// @param *models.Room			: Ended room
 //
-// This function call multiple function.
-// SetUpEndStart to get name of started and ended room.
-// FoundPath to get a correct path to ended room.
+// @return [][]*models.Room 	: List of all paths possibles
 
-func PathFinder(rooms []*models.Room, startedId string, endedId string) {
-	startedName, endedName := SetUpEndAndStart(rooms, startedId, endedId)
-	FoundPath(rooms, startedName, endedName)
+func FindAllPaths(rooms []*models.Room, startedRoom *models.Room, endedRoom *models.Room) [][]*models.Room {
+
+	var allPaths [][]*models.Room
+	visited := make(map[string]bool)
+	currentPath := []*models.Room{startedRoom}
+
+	dfs(startedRoom, endedRoom, visited, currentPath, &allPaths)
+
+	sortPaths(allPaths)
+
+	return allPaths
 }
 
-// This function get a correct path and call another function for get optimized path.
+// This functions sort paths per length
 //
-// @param []*models.Room		: Table of all rooms
-// @param string				: Start room name
-// @param string				: End room name
-// @return print				: Print result of shortest path
+// @param [][]*models.Room 		: List of all paths
 //
-// Initialized a queue var with all rooms required to be explored (on start, initialized with just startedRoom).
-// Initialize parent map to track where each room was reached from.
-// If ended room find on currentRoom, call BuildShortestPath with parent and get the optimized path.
-// Else if mark State key on true to signified have been added to queue for exploration on this room.
+// @sort [][]*models.Room 		: Sort var of all paths
 
-func FoundPath(rooms []*models.Room, startedName string, endedName string) {
-	var startedRoom *models.Room
-	paths := make(map[int][]*models.Room)
-	idPath := 0
-	usedRooms := make(map[string]bool)
-
-	for _, room := range rooms {
-		if room.Name == startedName {
-			startedRoom = room
-			break
-		}
-	}
-
-	for {
-		ResetUnusedRoom(&rooms)
-		queue := []*models.Room{startedRoom}
-
-		previousPathCount := len(paths)
-
-		FindAllPaths(rooms, paths, startedRoom, startedName, &idPath, queue, usedRooms)
-
-		if len(paths) == previousPathCount {
-			break
-		}
-
-		lastPath := paths[idPath-1]
-		for _, room := range lastPath {
-			if room.Name != startedName && !room.IsEnd {
-				usedRooms[room.Name] = true
-			}
-		}
-	}
-
-	fmt.Println("Tous les chemins trouvés:", paths)
+func sortPaths(paths [][]*models.Room) {
+	// func(i, j int) bool returns true if element i should come before element j.
+	sort.Slice(paths, func(i, j int) bool {
+		return len(paths[i]) < len(paths[j])
+	})
 }
 
-// This function get a optimized path.
+// This functions search all paths and fill allPaths.
 //
-// @param map[string]string		: Map to track where each room was reached from.
-// @param string				: Start room name
-// @param string				: End room name
-// @return string				: Result formatted of the shortest path.
+// @param *models.Room 			: current room checked
+// @param *models.Room		 	: Ended room
+// @param map[string]bool		: All rooms are visited
+// @param []*models.Room		: Current path constructed with this dfs function
+// @param *[][]*models.Room		: All paths founded
 //
-// Initialize the final path and add the most optimized path from started room to ended room.
-// Prepend each room to the path to maintain correct order (start to end).
-// Move to the parent room (where the current room was reached from).
-// And finally add the started room name at the start of path.
+// @fill *[][]*models.Room 		: Filled allPaths function with paths founded
 
-func BuildShortestPath(parent map[string]*models.Room, startedRoom *models.Room, endRoom *models.Room) []*models.Room {
-	var path []*models.Room
-	currentRoom := endRoom
+func dfs(current *models.Room, end *models.Room, visited map[string]bool, path []*models.Room, allPaths *[][]*models.Room) {
 
-	for currentRoom != startedRoom {
-		path = append([]*models.Room{currentRoom}, path...)
-		currentRoom = parent[currentRoom.Name]
+	// If current checked is end room, save the path
+	if current == end {
+		pathCopy := make([]*models.Room, len(path))
+		copy(pathCopy, path)
+		*allPaths = append(*allPaths, pathCopy)
+		return
 	}
 
-	path = append([]*models.Room{startedRoom}, path...)
-	return path
-}
+	visited[current.Name] = true
 
-func ResetUnusedRoom(rooms *[]*models.Room) {
-	for _, room := range *rooms {
-		room.State = false
-	}
-}
+	// Explore neighbors of current room
+	for _, neighbor := range current.Neighbors {
 
-func FindAllPaths(rooms []*models.Room, paths map[int][]*models.Room, startedRoom *models.Room, startedName string, idPath *int, queue []*models.Room, usedRooms map[string]bool) {
+		// If neighbors is not visited and is not start or end room
+		if (!visited[neighbor.Name] && !neighbor.IsStart) || neighbor.IsEnd {
 
-	parent := make(map[string]*models.Room)
-	startedRoom.State = true
-
-	for len(queue) > 0 {
-		currentRoom := queue[0]
-		queue = queue[1:]
-
-		if currentRoom.IsEnd {
-			paths[*idPath] = BuildShortestPath(parent, startedRoom, currentRoom)
-			*idPath++
-			return
-		}
-
-		for _, neighbor := range currentRoom.Neighbors {
-			if usedRooms[neighbor.Name] && !neighbor.IsEnd {
-				continue
-			}
-
-			if !neighbor.State {
-				neighbor.State = true
-				parent[neighbor.Name] = currentRoom
-				queue = append(queue, neighbor)
-			}
+			// Add this room on path
+			newPath := append(path, neighbor)
+			dfs(neighbor, end, visited, newPath, allPaths)
 		}
 	}
+
+	// If is visited or haven't found a ended room with this path, mark this room to unvisited
+	if !current.IsStart {
+		visited[current.Name] = false
+	}
+
 }

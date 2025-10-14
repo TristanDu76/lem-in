@@ -22,7 +22,6 @@ func Parser() ([]*models.Ant, []*models.Room, []models.Link, string, string, int
 	}
 
 	startedId, endedId := GetStartEndRoom(datas)
-	GetAnts(totalAnt, startedId, &ants)
 	GetRooms(datas, &rooms)
 	GetLinks(datas, &rooms, &links)
 
